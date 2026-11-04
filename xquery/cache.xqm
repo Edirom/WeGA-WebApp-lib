@@ -57,7 +57,10 @@ declare function my-cache:doc($docURI as xs:string, $callback as function(item()
                     else if(count($callback-params) eq 4) then $callback($callback-params[1], $callback-params[2], $callback-params[3], $callback-params[4])
                     else error($my-cache:TOO_MANY_PARAMETERS_ERROR, 'Too many arguments to callback function within cache:doc(). A maximum of 4 arguments is supported')
                 let $mime-type := wega-util-shared:guess-mimeType-from-suffix(functx:substring-after-last($docURI, '.'))
-                let $store-file := my-cache:store-file($collection, $fileName, $content, $mime-type, ())
+                let $store-file :=
+                    if(exists($content))
+                    then my-cache:store-file($collection, $fileName, $content, $mime-type, ())
+                    else ()
                 return 
                     my-cache:fetch-file($store-file)
             )
@@ -162,7 +165,7 @@ declare %private function my-cache:store-file($collection as xs:string, $fileNam
 (:~
  : Helper function for my-cache:doc()
  :)
-declare %private function my-cache:fetch-file($docURI as xs:string) as item()* {
+declare %private function my-cache:fetch-file($docURI as xs:string?) as item()* {
     if(wega-util-shared:doc-available($docURI)) then doc($docURI)
     else if(wega-util-shared:json-doc-available($docURI)) then json-doc($docURI) (: needs to go before util:binary-doc-available() because JSON is treated as binary as well :)
     else if(util:binary-doc-available($docURI)) then util:binary-doc($docURI)
