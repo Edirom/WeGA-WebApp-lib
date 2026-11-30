@@ -22,8 +22,14 @@ declare
     %test:args("Ernst Theodor Amadeus Hoffmann") %test:assertEquals("E. T. A. Hoffmann")
     %test:args("Hoffmann") %test:assertEquals("Hoffmann")
     %test:args("") %test:assertEquals("")
-function st:test-shorten-fullnames($name as xs:string?) as xs:string? {
-    str:shorten-fullnames($name)
+    function st:test-shorten-fullnames($name as xs:string?) as xs:string? {
+        str:shorten-fullnames($name)
+};
+
+declare
+    %test:args("one two three", 7) %test:assertEquals("one …")
+    function st:test-shorten-text-at-word-boundary($string as xs:string, $maxLength as xs:int) as xs:string? {
+        str:shorten-text($string, $maxLength, true())
 };
 
 declare 
