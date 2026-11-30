@@ -18,6 +18,14 @@ declare
         str:print-forename-surname($name)
 };
 
+declare
+    %test:args("Ernst Theodor Amadeus Hoffmann") %test:assertEquals("E. T. A. Hoffmann")
+    %test:args("Hoffmann") %test:assertEquals("Hoffmann")
+    %test:args("") %test:assertEquals("")
+function st:test-shorten-fullnames($name as xs:string?) as xs:string? {
+    str:shorten-fullnames($name)
+};
+
 declare 
     %test:args("Ordoñez, Carlos d'")        %test:assertEquals("Ordonez, Carlos d'")
     %test:args("Heinrich L’Estocq")         %test:assertEquals("Heinrich L’Estocq")
