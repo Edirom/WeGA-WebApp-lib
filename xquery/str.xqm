@@ -58,6 +58,23 @@ declare function str:print-forename-surname($name as xs:string?) as xs:string? {
         else $clearName
 };
 
+(:~
+ : Shortens all name tokens except the last to their initials
+ :
+ : @param $name the full name to shorten
+ : @return the name with initials and the final token
+ :)
+declare function str:shorten-fullnames($name as xs:string?) as xs:string? {
+    let $tokens := tokenize($name, ' ')
+    let $count := count($tokens)
+    let $forenames := for $forename at $i in $tokens
+                      where $i lt $count
+                      return substring($forename, 1, 1) || '.'
+    let $surname := subsequence($tokens, $count, 1)
+    return
+        string-join(($forenames, $surname), ' ')
+};
+
 (:~ 
  : Surround a string with typographic double quotes
  :
