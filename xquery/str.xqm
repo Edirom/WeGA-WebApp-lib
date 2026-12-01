@@ -128,10 +128,25 @@ declare function str:shorten-text($string as xs:string, $maxLength as xs:int) as
  : @return the shortened string, or the original string if it fits
  :)
 declare function str:shorten-text($string as xs:string?, $maxLength as xs:int, $wordBoundary as xs:boolean) as xs:string? {
+    str:shorten-text($string, $maxLength, $wordBoundary, '…')
+};
+
+(:~
+ : Shortens a string either at a word boundary or at an exact character limit.
+ : When $wordBoundary is false, the ellipsis is included in $maxLength.
+ : The character used for the ellipsis can be set in $ellipsis.
+ :
+ : @param $string the string to truncate
+ : @param $maxLength the maximum length of the returned string
+ : @param $wordBoundary whether to preserve the last complete word
+ : @param $ellipsis the character to use for the ellipsis
+ : @return the shortened string, or the original string if it fits
+ :)
+declare function str:shorten-text($string as xs:string?, $maxLength as xs:int, $wordBoundary as xs:boolean, $ellipsis as xs:string) as xs:string? {
     if($wordBoundary) then
         if(exists($string)) then str:shorten-text($string, $maxLength) else ()
     else if(string-length($string) gt $maxLength)
-    then substring($string, 1, $maxLength - 1) || '…'
+    then substring($string, 1, $maxLength - 1) || $ellipsis
     else $string
 };
 
