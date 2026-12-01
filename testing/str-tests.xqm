@@ -18,6 +18,12 @@ declare
         str:print-forename-surname($name)
 };
 
+declare
+    %test:args("one two three", 7) %test:assertEquals("one …")
+function st:test-shorten-text-at-word-boundary($string as xs:string, $maxLength as xs:int) as xs:string? {
+    str:shorten-text($string, $maxLength, true())
+};
+
 declare 
     %test:args("Ordoñez, Carlos d'")        %test:assertEquals("Ordonez, Carlos d'")
     %test:args("Heinrich L’Estocq")         %test:assertEquals("Heinrich L’Estocq")
