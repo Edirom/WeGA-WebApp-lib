@@ -131,11 +131,7 @@ declare function str:enquote-single($str as xs:string*, $lang as xs:string) as x
  : @return xs:string 
 :)
 declare function str:shorten-text($string as xs:string, $maxLength as xs:int) as xs:string {
-    let $delimiterRegex := '[\s\.,!\?\+-;]' 
-    let $maxString := substring(normalize-space($string),1,$maxLength)
-    return 
-        if(string-length($maxString) lt $maxLength) then $maxString 
-        else concat(functx:substring-before-last-match($maxString, $delimiterRegex), ' …')
+    str:shorten-text($string, $maxLength, true(), '…')
 };
 
 (:~
@@ -163,10 +159,14 @@ declare function str:shorten-text($string as xs:string?, $maxLength as xs:int, $
  : @return the shortened string, or the original string if it fits
  :)
 declare function str:shorten-text($string as xs:string?, $maxLength as xs:int, $wordBoundary as xs:boolean, $ellipsis as xs:string) as xs:string? {
-    if($wordBoundary) then
-        if(exists($string)) then str:shorten-text($string, $maxLength) else ()
+    if(exists($string) and $wordBoundary) then
+        let $delimiterRegex := '[\s\.,!\?\+-;]'
+        let $maxString := substring(normalize-space($string), 1, $maxLength)
+        return
+            if(string-length($maxString) lt $maxLength) then $maxString
+            else concat(functx:substring-before-last-match($maxString, $delimiterRegex), $ellipsis)
     else if(string-length($string) gt $maxLength)
-    then substring($string, 1, $maxLength - 1) || $ellipsis
+    then substring($string, 1, $maxLength - string-length($ellipsis)) || $ellipsis
     else $string
 };
 
