@@ -64,7 +64,7 @@ declare function str:print-forename-surname($name as xs:string?) as xs:string? {
  : @param $name the full name to shorten
  : @return the name with initials and the final token
  :)
-declare function str:shorten-fullnames($name as xs:string?) as xs:string? {
+declare function str:shorten-fullnames($name as xs:string) as xs:string {
     let $tokens := tokenize($name, ' ')
     let $count := count($tokens)
     let $forenames := for $forename at $i in $tokens
@@ -72,7 +72,10 @@ declare function str:shorten-fullnames($name as xs:string?) as xs:string? {
                       return substring($forename, 1, 1) || '.'
     let $surname := subsequence($tokens, $count, 1)
     return
-        string-join(($forenames, $surname), ' ')
+        if(count($tokens) gt 1) then
+            string-join(($forenames, $surname), ' ')
+        else
+            $name
 };
 
 (:~ 
