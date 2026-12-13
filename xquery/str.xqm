@@ -136,7 +136,8 @@ declare function str:shorten-text($string as xs:string, $maxLength as xs:int) as
 
 (:~
  : Shortens a string either at a word boundary or at an exact character limit.
- : When $wordBoundary is false, the ellipsis is included in $maxLength.
+ : When $wordBoundary is false, the ellipsis is included in $maxLength
+ : unless the ellipsis itself exceeds that length.
  :
  : @param $string the string to truncate
  : @param $maxLength the maximum length of the returned string
@@ -149,9 +150,11 @@ declare function str:shorten-text($string as xs:string?, $maxLength as xs:int, $
 
 (:~
  : Shortens a string either at a word boundary or at an exact character limit.
- : When $wordBoundary is false, the ellipsis is included in $maxLength.
- : In exact-character mode, the ellipsis can be set in $ellipsis.
- : Word-boundary mode uses the legacy suffix " …".
+ : When $wordBoundary is false, the ellipsis is included in $maxLength
+ : unless the ellipsis itself exceeds that length.
+ : The ellipsis can be set in $ellipsis for either mode.
+ : Word-boundary mode normalizes whitespace and truncates when the normalized
+ : string reaches $maxLength, including when its length equals $maxLength.
  :
  : @param $string the string to truncate
  : @param $maxLength the maximum length of the returned string
