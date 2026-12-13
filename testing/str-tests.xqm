@@ -24,6 +24,33 @@ function st:test-shorten-text-at-word-boundary($string as xs:string, $maxLength 
     str:shorten-text($string, $maxLength, true())
 };
 
+declare
+    %test:args("one  two three", 7) %test:assertEquals("one …")
+    %test:args(" one  two ", 20) %test:assertEquals("one two")
+    %test:args("one two", 7) %test:assertEquals("one …")
+function st:test-shorten-text-defaults($string as xs:string, $maxLength as xs:int) as xs:string {
+    str:shorten-text($string, $maxLength)
+};
+
+declare %test:assertEquals("one …")
+function st:test-shorten-text-word-boundary-custom-ellipsis() as xs:string? {
+    str:shorten-text("one two three", 7, true(), "...")
+};
+
+declare %test:assertEquals("one tw…", "one tw...", "one two")
+function st:test-shorten-text-exact-length() as xs:string* {
+    (
+        str:shorten-text("one two three", 7, false()),
+        str:shorten-text("one two three", 7, false(), "..."),
+        str:shorten-text("one two", 7, false(), "...")
+    )
+};
+
+declare %test:assertEmpty
+function st:test-shorten-text-empty-sequence() as xs:string* {
+    (str:shorten-text((), 7, true()), str:shorten-text((), 7, false(), "..."))
+};
+
 declare 
     %test:args("Ordoñez, Carlos d'")        %test:assertEquals("Ordonez, Carlos d'")
     %test:args("Heinrich L’Estocq")         %test:assertEquals("Heinrich L’Estocq")
