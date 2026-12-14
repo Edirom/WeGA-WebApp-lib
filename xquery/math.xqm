@@ -96,6 +96,22 @@ declare function math:int2hex($number as xs:integer, $minLength as xs:integer) a
 };
 
 (:~
+ : Formats an ID from a prefix and a hexadecimal number, optionally adding a check digit.
+ :
+ : @param $prefix the ID prefix
+ : @param $number the numeric part of the ID
+ : @param $minLength the minimum length of the hexadecimal numeric part
+ : @param $withCheckDigit whether to append a check digit
+ : @return the formatted ID
+ :)
+declare function math:format-hex-id($prefix as xs:string, $number as xs:integer, $minLength as xs:integer, $withCheckDigit as xs:boolean) as xs:string {
+    let $id := $prefix || math:int2hex($number, $minLength)
+    return
+        if($withCheckDigit) then $id || math:compute-check-digit($id)
+        else $id
+};
+
+(:~
  : Converts a (string) hex value to an integer
  : If the string value does is not a proper hex value, 
  : the empty sequence is returned

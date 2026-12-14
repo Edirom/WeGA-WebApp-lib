@@ -40,6 +40,18 @@ declare
 };
 
 declare
+    %test:args("A00", 1, 4) %test:assertEquals("A0000015")
+function mt:test-format-hex-id-with-check-digit($prefix as xs:string, $number as xs:integer, $minLength as xs:integer) as xs:string {
+    m:format-hex-id($prefix, $number, $minLength, true())
+};
+
+declare
+    %test:args("A00", 1, 4) %test:assertEquals("A000001")
+function mt:test-format-hex-id-without-check-digit($prefix as xs:string, $number as xs:integer, $minLength as xs:integer) as xs:string {
+    m:format-hex-id($prefix, $number, $minLength, false())
+};
+
+declare
     %test:args("1")         %test:assertEquals("1")
     %test:args("F")         %test:assertEquals("15")
     %test:args("0F")        %test:assertEquals("15")
