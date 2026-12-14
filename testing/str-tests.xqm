@@ -41,9 +41,9 @@ declare
 
 declare
     %test:args("one two three", 7, "true") %test:assertEquals("one …")
-    %test:args("one two three", 2, "false") %test:assertEquals("o…")
+    %test:args("one two three", 2, "false") %test:assertEquals("on…")
     %test:args("one  two three", 7, "true") %test:assertEquals("one …")
-    %test:args("one  two three", 7, "false") %test:assertEquals("one  t…")
+    %test:args("one  two three", 6, "false") %test:assertEquals("one tw…")
     %test:args(" one  two ", 20, "true") %test:assertEquals("one two")
     %test:args("one two", 7, "true") %test:assertEquals("one …")
     %test:arg("string")
@@ -55,13 +55,13 @@ declare
 
 declare
     %test:args("one two three", 7, "true", "…") %test:assertEquals("one…")
-    %test:args("one two three", 2, "false", "…") %test:assertEquals("o…")
+    %test:args("one two three", 2, "false", "…") %test:assertEquals("on…")
     %test:args("one  two three", 7, "true", "...") %test:assertEquals("one...")
-    %test:args("one  two three", 7, "false", "…") %test:assertEquals("one  t…")
+    %test:args("one  two three", 6, "false", "…") %test:assertEquals("one tw…")
     %test:args(" one  two ", 20, "true", "…") %test:assertEquals("one two")
     %test:args("one two", 7, "true", "...") %test:assertEquals("one...")
     %test:args("one two", 1, "true", "foobar") %test:assertEquals("ofoobar")
-    %test:args("one two", 1, "false", "foobar") %test:assertEquals("foobar")
+    %test:args("one two", 1, "false", "foobar") %test:assertEquals("ofoobar")
     %test:arg("string")
     %test:arg("wordBoundary", "true")
     %test:arg("maxLength", 7)

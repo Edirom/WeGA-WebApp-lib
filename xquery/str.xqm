@@ -172,8 +172,8 @@ declare function str:shorten-text($string as xs:string?, $maxLength as xs:intege
         return
             if(string-length($maxString) lt $maxLength) then $maxString
             else concat(functx:substring-before-last-match($maxString, $delimiterRegex), $ellipsis)
-    else if(string-length($string) gt $maxLength)
-    then substring($string, 1, $maxLength - string-length($ellipsis)) || $ellipsis
+    else if(string-length(normalize-space($string)) gt $maxLength)
+    then substring(normalize-space($string), 1, $maxLength) || $ellipsis
     else $string
 };
 
