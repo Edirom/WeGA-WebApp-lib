@@ -28,38 +28,46 @@ declare
 
 declare
     %test:args("one two three", 7) %test:assertEquals("one…")
-    function st:test-shorten-text-at-word-boundary($string as xs:string, $maxLength as xs:integer) as xs:string? {
-        str:shorten-text($string, $maxLength, true())
-};
-
-declare
+    %test:args("one two three", 2) %test:assertEquals("on…")
+    %test:args("  one  two  three", 2) %test:assertEquals("on…")
     %test:args("one  two three", 7) %test:assertEquals("one…")
     %test:args(" one  two ", 20) %test:assertEquals("one two")
     %test:args("one two", 7) %test:assertEquals("one…")
-function st:test-shorten-text-defaults($string as xs:string, $maxLength as xs:integer) as xs:string {
+    %test:arg("string")
+    %test:arg("maxLength", 7) %test:assertEmpty
+    function st:test-shorten-text-2-arity($string as xs:string?, $maxLength as xs:integer) as xs:string? {
     str:shorten-text($string, $maxLength)
 };
 
 declare
-    %test:assertEquals("one...")
-    function st:test-shorten-text-word-boundary-custom-ellipsis() as xs:string? {
-        str:shorten-text("one two three", 7, true(), "...")
+    %test:args("one two three", 7, "true") %test:assertEquals("one…")
+    %test:args("one two three", 2, "false") %test:assertEquals("o…")
+    %test:args("one  two three", 7, "true") %test:assertEquals("one…")
+    %test:args("one  two three", 7, "false") %test:assertEquals("one  t…")
+    %test:args(" one  two ", 20, "true") %test:assertEquals("one two")
+    %test:args("one two", 7, "true") %test:assertEquals("one…")
+    %test:arg("string")
+    %test:arg("wordBoundary", "true")
+    %test:arg("maxLength", 7) %test:assertEmpty
+    function st:test-shorten-text-3-arity($string as xs:string?, $maxLength as xs:integer, $wordBoundary as xs:boolean) as xs:string? {
+        str:shorten-text($string, $maxLength, $wordBoundary)
 };
 
 declare
-    %test:assertEquals("one tw…", "one ...", "one two")
-    function st:test-shorten-text-exact-length() as xs:string* {
-    (
-        str:shorten-text("one two three", 7, false()),
-        str:shorten-text("one two three", 7, false(), "..."),
-        str:shorten-text("one two", 7, false(), "...")
-    )
-};
-
-declare
-    %test:assertEmpty
-    function st:test-shorten-text-empty-sequence() as xs:string* {
-        (str:shorten-text((), 7, true()), str:shorten-text((), 7, false(), "..."))
+    %test:args("one two three", 7, "true", "…") %test:assertEquals("one…")
+    %test:args("one two three", 2, "false", "…") %test:assertEquals("o…")
+    %test:args("one  two three", 7, "true", "...") %test:assertEquals("one...")
+    %test:args("one  two three", 7, "false", "…") %test:assertEquals("one  t…")
+    %test:args(" one  two ", 20, "true", "…") %test:assertEquals("one two")
+    %test:args("one two", 7, "true", "...") %test:assertEquals("one...")
+    %test:args("one two", 1, "true", "foobar") %test:assertEquals("ofoobar")
+    %test:args("one two", 1, "false", "foobar") %test:assertEquals("foobar")
+    %test:arg("string")
+    %test:arg("wordBoundary", "true")
+    %test:arg("maxLength", 7)
+    %test:arg("ellipsis", "…") %test:assertEmpty
+    function st:test-shorten-text-4-arity($string as xs:string?, $maxLength as xs:integer, $wordBoundary as xs:boolean, $ellipsis as xs:string) as xs:string? {
+        str:shorten-text($string, $maxLength, $wordBoundary, $ellipsis)
 };
 
 declare 
