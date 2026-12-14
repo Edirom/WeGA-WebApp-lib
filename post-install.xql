@@ -46,7 +46,8 @@ then (
     xdb:create-collection("/db", "WebApp-lib-testfiles"),
     sm:chmod(xs:anyURI("/db/WebApp-lib-testfiles"), "rwxrwxrwx")
 )
-else (),
+(: remove testing files for non-testing environments :)
+else xdb:remove(concat($target, "/testing")),
 
 (: store index configuration :)
 xdb:store-files-from-pattern(concat("/system/config", $target), $dir, "**/*.xconf", (), true()),
