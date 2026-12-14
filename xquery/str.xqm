@@ -131,7 +131,7 @@ declare function str:enquote-single($str as xs:string*, $lang as xs:string) as x
  : @return the shortened string, or the original string if it fits in exact-character mode
 :)
 declare function str:shorten-text($string as xs:string?, $maxLength as xs:integer) as xs:string? {
-    str:shorten-text($string, $maxLength, true(), '…')
+    str:shorten-text($string, $maxLength, true(), ' …')
 };
 
 (:~
@@ -146,7 +146,9 @@ declare function str:shorten-text($string as xs:string?, $maxLength as xs:intege
  : @return the shortened string, or the original string if it fits in exact-character mode
  :)
 declare function str:shorten-text($string as xs:string?, $maxLength as xs:integer, $wordBoundary as xs:boolean) as xs:string? {
-    str:shorten-text($string, $maxLength, $wordBoundary, '…')
+    if($wordBoundary)
+    then str:shorten-text($string, $maxLength, $wordBoundary, ' …')
+    else str:shorten-text($string, $maxLength, $wordBoundary, '…')
 };
 
 (:~

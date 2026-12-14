@@ -27,12 +27,12 @@ declare
 };
 
 declare
-    %test:args("one two three", 7) %test:assertEquals("one…")
-    %test:args("one two three", 2) %test:assertEquals("on…")
-    %test:args("  one  two  three", 2) %test:assertEquals("on…")
-    %test:args("one  two three", 7) %test:assertEquals("one…")
+    %test:args("one two three", 7) %test:assertEquals("one …")
+    %test:args("one two three", 2) %test:assertEquals("on …")
+    %test:args("  one  two  three", 2) %test:assertEquals("on …")
+    %test:args("one  two three", 7) %test:assertEquals("one …")
     %test:args(" one  two ", 20) %test:assertEquals("one two")
-    %test:args("one two", 7) %test:assertEquals("one…")
+    %test:args("one two", 7) %test:assertEquals("one …")
     %test:arg("string")
     %test:arg("maxLength", 7) %test:assertEmpty
     function st:test-shorten-text-2-arity($string as xs:string?, $maxLength as xs:integer) as xs:string? {
@@ -40,12 +40,12 @@ declare
 };
 
 declare
-    %test:args("one two three", 7, "true") %test:assertEquals("one…")
+    %test:args("one two three", 7, "true") %test:assertEquals("one …")
     %test:args("one two three", 2, "false") %test:assertEquals("o…")
-    %test:args("one  two three", 7, "true") %test:assertEquals("one…")
+    %test:args("one  two three", 7, "true") %test:assertEquals("one …")
     %test:args("one  two three", 7, "false") %test:assertEquals("one  t…")
     %test:args(" one  two ", 20, "true") %test:assertEquals("one two")
-    %test:args("one two", 7, "true") %test:assertEquals("one…")
+    %test:args("one two", 7, "true") %test:assertEquals("one …")
     %test:arg("string")
     %test:arg("wordBoundary", "true")
     %test:arg("maxLength", 7) %test:assertEmpty
