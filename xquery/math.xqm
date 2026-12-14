@@ -8,6 +8,9 @@ module namespace math="http://xquery.weber-gesamtausgabe.de/modules/math";
 declare namespace map="http://www.w3.org/2005/xpath-functions/map";
 declare namespace w3cmath="http://www.w3.org/2005/xpath-functions/math";
 
+declare variable $math:ID_FORMAT_ERROR := QName("http://xquery.weber-gesamtausgabe.de/modules/math", "IdFormatError");
+declare variable $math:HEX_FORMAT_ERROR := QName("http://xquery.weber-gesamtausgabe.de/modules/math", "HexFormatError");
+
 (:~
  : Simple mapping of integer to hex numbers 
  : Helper map for math:int2hex()
@@ -97,6 +100,7 @@ declare function math:int2hex($number as xs:integer, $minLength as xs:integer) a
 
 (:~
  : Formats an ID from a prefix and a hexadecimal number, optionally adding a check digit.
+ : For negative numbers, an error is thrown.
  :
  : @param $prefix the ID prefix
  : @param $number the numeric part of the ID
@@ -107,17 +111,19 @@ declare function math:int2hex($number as xs:integer, $minLength as xs:integer) a
 declare function math:format-hex-id($prefix as xs:string, $number as xs:integer, $minLength as xs:integer, $withCheckDigit as xs:boolean) as xs:string {
     let $id := $prefix || math:int2hex($number, $minLength)
     return
-        if($withCheckDigit) then $id || math:compute-check-digit($id)
+        if($number lt 0)
+        then error($math:ID_FORMAT_ERROR, 'negative numbers are not allowed for IDs')
+        else if($withCheckDigit) then $id || math:compute-check-digit($id)
         else $id
 };
 
 (:~
  : Converts a (string) hex value to an integer
- : If the string value does is not a proper hex value, 
- : the empty sequence is returned
+ : If the string value is not a proper hex value,
+ : an error is thrown
  :
  : @param $number hex string that will be converted to an integer
- : @return integer value of the hex string or the empty sequence if conversion fails
+ : @return integer value of the hex string
  :)
 declare function math:hex2int($number as xs:string) as xs:integer? {
     let $hex2int.map := math:reverse-int2hex-map()
@@ -133,7 +139,7 @@ declare function math:hex2int($number as xs:string) as xs:integer? {
                 number($hex2int.map(substring($pos.number, $i, 1))) * w3cmath:pow(16, $pow)
         )
     return
-        if(not(matches($pos.number, '^[0-9A-F]+$'))) then () (: return empty sequence for non-valid hex values :)
+        if(not(matches($pos.number, '^[0-9A-F]+$'))) then error($math:HEX_FORMAT_ERROR, 'Not a hex value: ' || $pos.number) (: error out for non-valid hex values :)
         else if($pos) then $sum => xs:integer()
         else ($sum * -1) (: readd minus sign if necessary :) => xs:integer()
 };
