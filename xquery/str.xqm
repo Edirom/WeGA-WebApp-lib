@@ -124,12 +124,13 @@ declare function str:enquote-single($str as xs:string*, $lang as xs:string) as x
 
 (:~
  : Print teaser text of max length while truncating at word border
+ : This is a convenience function for str:shorten-text#4 with default values for `$wordBoundary` and `$ellipsis`
  :
  : @param $string the string to truncate
  : @param $maxLength the max length of the returned string
- : @return xs:string 
+ : @return the shortened string, or the original string if it fits in exact-character mode
 :)
-declare function str:shorten-text($string as xs:string, $maxLength as xs:integer) as xs:string {
+declare function str:shorten-text($string as xs:string?, $maxLength as xs:integer) as xs:string? {
     str:shorten-text($string, $maxLength, true(), '…')
 };
 
@@ -137,6 +138,7 @@ declare function str:shorten-text($string as xs:string, $maxLength as xs:integer
  : Shortens a string either at a word boundary or at an exact character limit.
  : When $wordBoundary is false, the ellipsis is included in $maxLength
  : unless the ellipsis itself exceeds that length.
+ : This is a convenience function for str:shorten-text#4 with default value for `$ellipsis`
  :
  : @param $string the string to truncate
  : @param $maxLength the maximum length of the returned string
