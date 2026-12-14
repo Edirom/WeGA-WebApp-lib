@@ -28,7 +28,7 @@ declare
 
 declare
     %test:args("one two three", 7) %test:assertEquals("one…")
-    function st:test-shorten-text-at-word-boundary($string as xs:string, $maxLength as xs:int) as xs:string? {
+    function st:test-shorten-text-at-word-boundary($string as xs:string, $maxLength as xs:integer) as xs:string? {
         str:shorten-text($string, $maxLength, true())
 };
 
@@ -36,7 +36,7 @@ declare
     %test:args("one  two three", 7) %test:assertEquals("one…")
     %test:args(" one  two ", 20) %test:assertEquals("one two")
     %test:args("one two", 7) %test:assertEquals("one…")
-function st:test-shorten-text-defaults($string as xs:string, $maxLength as xs:int) as xs:string {
+function st:test-shorten-text-defaults($string as xs:string, $maxLength as xs:integer) as xs:string {
     str:shorten-text($string, $maxLength)
 };
 

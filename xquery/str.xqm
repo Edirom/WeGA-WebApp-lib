@@ -125,12 +125,11 @@ declare function str:enquote-single($str as xs:string*, $lang as xs:string) as x
 (:~
  : Print teaser text of max length while truncating at word border
  :
- : @author Peter Stadler
  : @param $string the string to truncate
- : @param $maxLength the max length of the returned string as xs:int
+ : @param $maxLength the max length of the returned string
  : @return xs:string 
 :)
-declare function str:shorten-text($string as xs:string, $maxLength as xs:int) as xs:string {
+declare function str:shorten-text($string as xs:string, $maxLength as xs:integer) as xs:string {
     str:shorten-text($string, $maxLength, true(), '…')
 };
 
@@ -144,7 +143,7 @@ declare function str:shorten-text($string as xs:string, $maxLength as xs:int) as
  : @param $wordBoundary whether to preserve the last complete word
  : @return the shortened string, or the original string if it fits in exact-character mode
  :)
-declare function str:shorten-text($string as xs:string?, $maxLength as xs:int, $wordBoundary as xs:boolean) as xs:string? {
+declare function str:shorten-text($string as xs:string?, $maxLength as xs:integer, $wordBoundary as xs:boolean) as xs:string? {
     str:shorten-text($string, $maxLength, $wordBoundary, '…')
 };
 
@@ -162,7 +161,7 @@ declare function str:shorten-text($string as xs:string?, $maxLength as xs:int, $
  : @param $ellipsis the ellipsis to use in exact-character mode
  : @return the shortened string, or the original string if it fits in exact-character mode
  :)
-declare function str:shorten-text($string as xs:string?, $maxLength as xs:int, $wordBoundary as xs:boolean, $ellipsis as xs:string) as xs:string? {
+declare function str:shorten-text($string as xs:string?, $maxLength as xs:integer, $wordBoundary as xs:boolean, $ellipsis as xs:string) as xs:string? {
     if(exists($string) and $wordBoundary) then
         let $delimiterRegex := '[\s\.,!\?\+-;]'
         let $maxString := substring(normalize-space($string), 1, $maxLength)
@@ -177,12 +176,12 @@ declare function str:shorten-text($string as xs:string?, $maxLength as xs:int, $
 (:~
  : A simple shortcut to str:shorten-text() for creating teaser texts from TEI documents
  :
- : @author Peter Stadler
  : @param $nodes the TEI nodes that make up the text to be truncated
- : @param $maxLength the max length of the returned string as xs:int
+ : @param $maxLength the max length of the returned string
+ : @param $lang the language switch (en|de)
  : @return xs:string 
 ~:)
-declare function str:shorten-TEI($nodes as node()*, $maxLength as xs:int, $lang as xs:string) as xs:string {
+declare function str:shorten-TEI($nodes as node()*, $maxLength as xs:integer, $lang as xs:string) as xs:string {
     let $strings := $nodes ! string-join(str:txtFromTEI(., $lang), '')
     return
         str:shorten-text(string-join($strings, ' '), $maxLength)
@@ -271,7 +270,7 @@ declare function str:escape-lucene-special-characters($str as xs:string) as xs:s
 };
 
 
-declare function str:list($items as xs:string*, $lang as xs:string, $maxLength as xs:int, $get-language as function() as xs:string) as xs:string? {
+declare function str:list($items as xs:string*, $lang as xs:string, $maxLength as xs:integer, $get-language as function() as xs:string) as xs:string? {
     let $count := count($items)
     return
         if($count le 2) then string-join($items, ', ')
