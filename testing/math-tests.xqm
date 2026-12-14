@@ -44,7 +44,7 @@ declare
     %test:args("A00", 1, 4, "false") %test:assertEquals("A000001")
     %test:args("", 67878788, 3, "true") %test:assertEquals("40BBF84E")
     %test:args("", 0, 0, "false") %test:assertEquals("0")
-    %test:args("", -1, -1, "true") %test:assertError
+    %test:args("", "-1", "-1", "true") %test:assertError
     function mt:test-format-hex-id-with-check-digit($prefix as xs:string, $number as xs:integer, $minLength as xs:integer, $withCheckDigit as xs:boolean) as xs:string {
         m:format-hex-id($prefix, $number, $minLength, $withCheckDigit)
 };
